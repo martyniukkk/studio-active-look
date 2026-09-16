@@ -1,0 +1,17 @@
+<idea-plugin>
+  <id>dev.vitalii.keepactive</id>
+  <name>Studio Active Look</name>
+  <vendor>Local</vendor>
+  <version>1.0.0</version>
+  <description><![CDATA[
+    Keeps the editor caret and IntelliJ-painted window chrome looking active when Android Studio loses macOS focus.
+    Other applications keep their real keyboard and mouse focus.
+  ]]></description>
+  <idea-version since-build="261.26222.65" until-build="261.26222.65"/>
+  <depends>com.intellij.modules.platform</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <applicationService serviceImplementation="dev.vitalii.keepactive.KeepActiveService"/>
+    <postStartupActivity implementation="dev.vitalii.keepactive.KeepActiveStartup"/>
+  </extensions>
+</idea-plugin>

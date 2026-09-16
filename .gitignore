@@ -1,0 +1,5 @@
+/build/classes/
+/build/package/
+.DS_Store
+/build/distributions/*
+!/build/distributions/StudioActiveLook-1.0.0.zip
