@@ -7,7 +7,7 @@
     Keeps the editor caret and IntelliJ-painted window chrome looking active when Android Studio loses macOS focus.
     Other applications keep their real keyboard and mouse focus.
   ]]></description>
-  <idea-version since-build="261.26222.65" until-build="261.26222.65"/>
+  <idea-version since-build="261" until-build="262.*"/>
   <depends>com.intellij.modules.platform</depends>
 
   <extensions defaultExtensionNs="com.intellij">

@@ -6,16 +6,15 @@ JDK="$STUDIO_APP/Contents/jbr/Contents/Home/bin"
 LIB="$STUDIO_APP/Contents/lib"
 OUT="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)/build"
 VERSION=1.0.0
-TARGET_BUILD=AI-261.26222.65.2614.16204760
 
 if [ ! -x "$JDK/javac" ]; then
   echo "Android Studio JBR was not found at $JDK" >&2
   exit 1
 fi
-if [ "$(cat "$STUDIO_APP/Contents/Resources/build.txt")" != "$TARGET_BUILD" ]; then
-  echo "This build is intended for Android Studio $TARGET_BUILD" >&2
-  exit 1
-fi
+case "$(cat "$STUDIO_APP/Contents/Resources/build.txt")" in
+  AI-261.*|AI-262.*) ;;
+  *) echo "Unsupported Android Studio build: $(cat "$STUDIO_APP/Contents/Resources/build.txt") (expected 261.* or 262.*)" >&2; exit 1 ;;
+esac
 
 rm -rf "$OUT/classes" "$OUT/package"
 mkdir -p "$OUT/classes" "$OUT/package/KeepAndroidStudioVisuallyActive/lib" "$OUT/distributions"
